@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.weather.ui.MainController"
+            prefWidth="700" prefHeight="600">
+    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+    <top>
+        <VBox spacing="8">
+            <Label text="Поиск города:"/>
+            <TextField fx:id="citySearchField" promptText="Введите город, например London"/>
+            <ListView fx:id="suggestionsList" prefHeight="90" visible="false" managed="false"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10" fx:id="weatherBox" visible="false" managed="false">
+            <Label fx:id="cityTitleLabel" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <ImageView fx:id="weatherIconView" fitWidth="100" fitHeight="100" preserveRatio="true"/>
+                <VBox spacing="5">
+                    <Label fx:id="tempLabel"/>
+                    <Label fx:id="feelsLikeLabel"/>
+                    <Label fx:id="minMaxLabel"/>
+                    <Label fx:id="humidityPressureLabel"/>
+                    <Label fx:id="windLabel"/>
+                    <Label fx:id="cloudsPrecipLabel"/>
+                </VBox>
+            </HBox>
+
+            <Separator/>
+            <Label text="Прогноз на 4 последующих дня:" style="-fx-font-weight: bold;"/>
+            <ListView fx:id="forecastList" prefHeight="200"/>
+        </VBox>
+    </center>
+</BorderPane>

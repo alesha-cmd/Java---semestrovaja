@@ -1,0 +1,4 @@
+weather.api.key=ВСТАВЬТЕ_ВАШ_API_КЛЮЧ
+db.url=jdbc:h2:./weatherdb
+db.user=sa
+db.password=
