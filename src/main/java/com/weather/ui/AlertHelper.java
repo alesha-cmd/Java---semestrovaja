@@ -1,4 +1,4 @@
-package main.java.com.weather.ui;
+package com.weather.ui;
 
 public class AlertHelper {
 }

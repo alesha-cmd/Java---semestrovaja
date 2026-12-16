@@ -1,1 +1,1 @@
-h
+Я реализовал методы AppConfig, WeatherService, DatabaseCityManager и H2CityRepository. Теперь, программа имеет связь с базой данных. Вместо H2 я использовал PostgreSQL, поэтому мне пришлось немного поменять код. В application.properties.example я добавил API-ключ, url моего БД. В классах-исключениях я добавил еще один метод с одним параметром message, без cause
