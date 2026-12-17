@@ -31,7 +31,7 @@ public class CitySearchComponent {
     private final Consumer<City> citySelected;
     private final Consumer<Exception> errorHandler;
     private final Consumer<String> notFoundHandler;
-    private final PauseTransition debounce = new PauseTransition(Duration.millis(350));
+    private final PauseTransition debounce = new PauseTransition(Duration.millis(600));
     private final AtomicLong requestSequence = new AtomicLong();
 
     private final javafx.beans.value.ChangeListener<String> textListener;

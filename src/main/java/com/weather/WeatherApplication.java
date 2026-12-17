@@ -68,29 +68,57 @@ public class WeatherApplication extends Application {
     }
 
     /**
-     * По умолчанию используется DEMO-режим без внешней БД и API.
-     * Для настоящих компонентов задайте переменную окружения WEATHER_MODE=live.
+     * Создаёт сервис погоды в зависимости от выбранного режима.
+     *
+     * DEMO — тестовые данные, без API и БД.
+     * API — настоящий OpenWeatherMap и временное хранилище в памяти.
+     * LIVE — настоящий OpenWeatherMap и PostgreSQL.
      */
     private WeatherService createWeatherService()
             throws ConfigurationException, DatabaseException {
+
         String mode = System.getenv().getOrDefault("WEATHER_MODE", "demo");
-        if (!"live".equalsIgnoreCase(mode)) {
-            log.info("Запуск в DEMO-режиме: используются тестовые данные, БД не нужна");
-            City initialCity = new City("Рига", "LV", 56.9496, 24.1052);
+
+        City initialCity = new City("Рига", "LV", 56.9496, 24.1052);
+
+        // Демонстрационный режим
+        if ("demo".equalsIgnoreCase(mode)) {
+            log.info("Запуск в DEMO-режиме");
+
             return new WeatherService(
                     new DemoWeatherApiClient(),
                     new InMemoryCityRepository(initialCity)
             );
         }
 
-        log.info("Запуск в LIVE-режиме: подключение к OpenWeatherMap и PostgreSQL");
+        // Настоящий API
         AppConfig config = new AppConfig();
-        DatabaseManager databaseManager = new DatabaseManager(config);
-        databaseManager.initSchemaIfNeeded();
-
         WeatherApiClient apiClient = new OpenWeatherApiClient(config);
-        CityRepository cityRepository = new PostgresCityRepository(databaseManager);
-        return new WeatherService(apiClient, cityRepository);
+
+        // Настоящий API, но без PostgreSQL
+        if ("api".equalsIgnoreCase(mode)) {
+            log.info("Запуск в API-режиме: OpenWeatherMap + InMemoryRepository");
+
+            return new WeatherService(
+                    apiClient,
+                    new InMemoryCityRepository(initialCity)
+            );
+        }
+
+        // Настоящий API и PostgreSQL
+        if ("live".equalsIgnoreCase(mode)) {
+            log.info("Запуск в LIVE-режиме: OpenWeatherMap + PostgreSQL");
+
+            DatabaseManager databaseManager = new DatabaseManager(config);
+            databaseManager.initSchemaIfNeeded();
+
+            CityRepository cityRepository =
+                    new PostgresCityRepository(databaseManager);
+
+            return new WeatherService(apiClient, cityRepository);
+        }
+
+        throw new IllegalArgumentException("Неизвестный режим приложения: " + mode);
     }
 
     private String buildStartupMessage(Exception exception) {
