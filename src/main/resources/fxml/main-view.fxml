@@ -7,35 +7,84 @@
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.weather.ui.MainController"
-            prefWidth="700" prefHeight="600">
-    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
-
+            prefWidth="850" prefHeight="720"
+            styleClass="app-root">
     <top>
-        <VBox spacing="8">
-            <Label text="Поиск города:"/>
-            <TextField fx:id="citySearchField" promptText="Введите город, например London"/>
-            <ListView fx:id="suggestionsList" prefHeight="90" visible="false" managed="false"/>
+        <VBox spacing="12" styleClass="top-panel">
+            <padding>
+                <Insets top="22" right="26" bottom="16" left="26"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Погода" styleClass="app-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <ProgressIndicator fx:id="loadingIndicator" prefWidth="28" prefHeight="28"
+                                   visible="false" managed="false"/>
+            </HBox>
+            <Label text="Найдите город, чтобы посмотреть текущую погоду и прогноз"
+                   styleClass="subtitle"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="citySearchField"
+                           promptText="Введите название города..."
+                           styleClass="search-field"
+                           HBox.hgrow="ALWAYS"/>
+                <Button fx:id="clearSearchButton" text="Очистить"
+                        onAction="#onClearSearch" styleClass="secondary-button"/>
+            </HBox>
+            <ListView fx:id="suggestionsList" prefHeight="135"
+                      visible="false" managed="false" styleClass="suggestions-list"/>
+            <Label fx:id="statusLabel" text="Введите название города для поиска"
+                   styleClass="status-label"/>
         </VBox>
     </top>
 
     <center>
-        <VBox spacing="10" fx:id="weatherBox" visible="false" managed="false">
-            <Label fx:id="cityTitleLabel" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
-            <HBox spacing="15" alignment="CENTER_LEFT">
-                <ImageView fx:id="weatherIconView" fitWidth="100" fitHeight="100" preserveRatio="true"/>
-                <VBox spacing="5">
-                    <Label fx:id="tempLabel"/>
-                    <Label fx:id="feelsLikeLabel"/>
-                    <Label fx:id="minMaxLabel"/>
-                    <Label fx:id="humidityPressureLabel"/>
-                    <Label fx:id="windLabel"/>
-                    <Label fx:id="cloudsPrecipLabel"/>
-                </VBox>
-            </HBox>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll">
+            <content>
+                <VBox spacing="18">
+                    <padding>
+                        <Insets top="22" right="26" bottom="26" left="26"/>
+                    </padding>
+                    <VBox fx:id="weatherBox" spacing="16" visible="false" managed="false"
+                          styleClass="weather-card">
+                        <VBox spacing="4">
+                            <Label fx:id="cityTitleLabel" text="Город" styleClass="city-title"/>
+                            <Label fx:id="descriptionLabel" text="" styleClass="weather-description"/>
+                        </VBox>
+                        <HBox spacing="22" alignment="CENTER_LEFT">
+                            <ImageView fx:id="weatherIconView" fitWidth="128" fitHeight="128"
+                                       preserveRatio="true"/>
+                            <VBox spacing="8">
+                                <Label fx:id="tempLabel" text="" styleClass="temperature-label"/>
+                                <Label fx:id="feelsLikeLabel" text="" styleClass="weather-detail"/>
+                                <Label fx:id="minMaxLabel" text="" styleClass="weather-detail"/>
+                            </VBox>
+                        </HBox>
+                        <Separator/>
+                        <GridPane hgap="24" vgap="13">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50"/>
+                                <ColumnConstraints percentWidth="50"/>
+                            </columnConstraints>
+                            <Label text="Влажность и давление" styleClass="detail-heading" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <Label text="Ветер" styleClass="detail-heading" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                            <Label fx:id="humidityPressureLabel" text="" styleClass="weather-detail" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <Label fx:id="windLabel" text="" styleClass="weather-detail" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                            <Label text="Облачность и осадки" styleClass="detail-heading" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <Label fx:id="cloudsPrecipLabel" text="" styleClass="weather-detail" GridPane.rowIndex="3" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+                        </GridPane>
+                    </VBox>
 
-            <Separator/>
-            <Label text="Прогноз на 4 последующих дня:" style="-fx-font-weight: bold;"/>
-            <ListView fx:id="forecastList" prefHeight="200"/>
-        </VBox>
+                    <VBox spacing="12" styleClass="forecast-card">
+                        <Label text="Прогноз на 4 последующих дня" styleClass="section-title"/>
+                        <ListView fx:id="forecastList" prefHeight="260"
+                                  focusTraversable="false" styleClass="forecast-list">
+                            <placeholder>
+                                <Label text="Выберите город, чтобы увидеть прогноз"/>
+                            </placeholder>
+                        </ListView>
+                    </VBox>
+                </VBox>
+            </content>
+        </ScrollPane>
     </center>
 </BorderPane>

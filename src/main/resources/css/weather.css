@@ -1,0 +1,141 @@
+.app-root {
+    -fx-background-color: #f3f6fb;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+.top-panel {
+    -fx-background-color: linear-gradient(to right, #e8f1ff, #f5f8ff);
+    -fx-border-color: transparent transparent #dce5f1 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.app-title {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1d3557;
+}
+
+.subtitle, .status-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #60738b;
+}
+
+.search-field {
+    -fx-background-color: white;
+    -fx-background-radius: 9px;
+    -fx-border-color: #d3deeb;
+    -fx-border-radius: 9px;
+    -fx-padding: 11px 13px;
+    -fx-font-size: 14px;
+}
+
+.search-field:focused {
+    -fx-border-color: #6a9de0;
+}
+
+.secondary-button {
+    -fx-background-color: #e4ecf7;
+    -fx-background-radius: 9px;
+    -fx-text-fill: #294766;
+    -fx-padding: 10px 15px;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #d6e3f3;
+}
+
+.suggestions-list, .forecast-list {
+    -fx-background-color: white;
+    -fx-background-radius: 9px;
+    -fx-border-color: #e0e7f0;
+    -fx-border-radius: 9px;
+}
+
+.suggestions-list .list-cell {
+    -fx-padding: 9px 12px;
+    -fx-background-color: transparent;
+}
+
+.suggestions-list .list-cell:filled:hover,
+.suggestions-list .list-cell:filled:selected {
+    -fx-background-color: #edf4ff;
+    -fx-text-fill: #1d3557;
+}
+
+.content-scroll, .content-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.weather-card, .forecast-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14px;
+    -fx-border-color: #e5ebf3;
+    -fx-border-radius: 14px;
+    -fx-padding: 20px;
+}
+
+.city-title {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #203954;
+}
+
+.weather-description {
+    -fx-font-size: 14px;
+    -fx-text-fill: #6b7d91;
+}
+
+.temperature-label {
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #203954;
+}
+
+.weather-detail {
+    -fx-font-size: 13px;
+    -fx-text-fill: #50647b;
+}
+
+.detail-heading {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8392a5;
+}
+
+.section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #203954;
+}
+
+.forecast-list {
+    -fx-border-width: 0;
+}
+
+.forecast-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 2px 0;
+}
+
+.forecast-list .list-cell:filled {
+    -fx-border-color: transparent transparent #edf1f6 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.forecast-date {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334b66;
+}
+
+.forecast-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7a8a9d;
+}
+
+.forecast-temperature {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #263f5b;
+}
