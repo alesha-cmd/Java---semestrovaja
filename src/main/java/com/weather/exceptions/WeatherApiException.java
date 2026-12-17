@@ -1,4 +1,4 @@
-package main.java.com.weather.exceptions;
+package com.weather.exceptions;
 
 public class WeatherApiException extends Exception {
     public WeatherApiException(String message) {

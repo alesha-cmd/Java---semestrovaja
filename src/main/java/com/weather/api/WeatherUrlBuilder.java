@@ -1,4 +1,4 @@
-package main.java.com.weather.api;
+package com.weather.api;
 
 import com.weather.model.City;
 

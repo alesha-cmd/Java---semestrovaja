@@ -1,4 +1,4 @@
-weather.api.key=ВСТАВЬТЕ_ВАШ_API_КЛЮЧ
-db.url=jdbc:h2:./weatherdb
-db.user=sa
-db.password=
+weather.api.key=aa428a5941a83c9eb9ea9329843199be
+db.url=jdbc:postgresql://Weather_db:5432/postgres
+db.user=postgres
+db.password=12345
